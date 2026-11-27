@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HelpHub Kenya 🇰🇪 | Jobs, Courses, Scholarships & More</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    color: #172033;
+}
+
+/* NAVBAR */
+
+nav {
+    background: #0f172a;
+    color: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #22c55e;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #22c55e;
+}
+
+/* HERO */
+
+.hero {
+    background:
+    linear-gradient(135deg, #064e3b, #166534, #2563eb);
+
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #facc15;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+    color: #e5e7eb;
+}
+
+.search {
+    max-width: 650px;
+    margin: 30px auto 0;
+    display: flex;
+}
+
+.search input {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    border-radius: 10px 0 0 10px;
+}
+
+.search button {
+    border: none;
+    background: #facc15;
+    padding: 16px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0 10px 10px 0;
+}
+
+/* MAIN */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #0f172a;
+}
+
+.section-title p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,0.07);
+
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.12);
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.card button {
+    border: none;
+    background: #2563eb;
+    color: white;
+
+    padding: 11px 17px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    margin-top: 18px;
+}
+
+.card button:hover {
+    background: #1d4ed8;
+}
+
+/* TOOLS */
+
+.tool {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+
+    margin-top: 40px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,0.07);
+}
+
+.tool h2 {
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+.tool label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.tool input,
+.tool textarea,
+.tool select {
+    width: 100%;
+    padding: 12px;
+
+    margin-top: 7px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+}
+
+.tool textarea {
+    min-height: 100px;
+}
+
+.primary {
+    border: none;
+
+    background: #16a34a;
+
+    color: white;
+
+    padding: 13px 20px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    margin-top: 20px;
+
+    font-weight: bold;
+}
+
+.primary:hover {
+    background: #15803d;
+}
+
+/* CV */
+
+.cv {
+    background: white;
+    margin-top: 25px;
+
+    padding: 40px;
+
+    border-left: 6px solid #2563eb;
+
+    display: none;
+}
+
+.cv h1 {
+    color: #0f172a;
+}
+
+.cv-contact {
+    color: #64748b;
+    margin: 8px 0 25px;
+}
+
+.cv-section {
+    margin-top: 25px;
+}
+
+.cv-section h3 {
+    color: #2563eb;
+
+    border-bottom:
+    1px solid #ddd;
+
+    padding-bottom: 6px;
+
+    margin-bottom: 10px;
+}
+
+/* BUDGET */
+
+.budget-result {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #ecfdf5;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    display: none;
+}
+
+/* SCAM */
+
+.scam-result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    display: none;
+}
+
+.safe {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* RESOURCES */
+
+.resource {
+    background: white;
+    padding: 20px;
+
+    border-radius: 12px;
+
+    margin-bottom: 15px;
+
+    display: flex;
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.05);
+}
+
+.resource h3 {
+    margin-bottom: 5px;
+}
+
+.resource p {
+    color: #64748b;
+}
+
+.resource a {
+    background: #2563eb;
+    color: white;
+
+    padding: 10px 15px;
+
+    text-decoration: none;
+
+    border-radius: 7px;
+
+    white-space: nowrap;
+}
+
+.resource a:hover {
+    background: #1d4ed8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0f172a;
+    color: #cbd5e1;
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    margin-top: 60px;
+}
+
+footer strong {
+    color: #22c55e;
+}
+
+@media(max-width: 700px) {
+
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search {
+        flex-direction: column;
+    }
+
+    .search input {
+        border-radius: 8px;
+    }
+
+    .search button {
+        margin-top: 8px;
+        border-radius: 8px;
+    }
+
+    .resource {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">
+Help<span>Hub</span> 🇰🇪
+</div>
+
+<div>
+
+<a href="#jobs">Jobs</a>
+<a href="#courses">Courses</a>
+<a href="#scholarships">Scholarships</a>
+<a href="#tools">Tools</a>
+
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+Welcome to <span>HelpHub Kenya</span>
+</h1>
+
+<p>
+One place for useful opportunities, tools and information
+to help you learn, work, save money and grow.
+</p>
+
+<div class="search">
+
+<input
+id="searchBox"
+placeholder="Search jobs, courses, scholarships, CV..."
+>
+
+<button onclick="searchSite()">
+Search
+</button>
+
+</div>
+
+</section>
+
+
+<!-- MAIN -->
+
+<div class="container">
+
+
+<!-- SERVICES -->
+
+<section>
+
+<div class="section-title">
+
+<h2>What do you need help with?</h2>
+
+<p>
+Explore useful resources and free tools.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+
+<div class="card" id="jobs">
+
+<div class="icon">💼</div>
+
+<h3>Legitimate Jobs</h3>
+
+<p>
+Find trusted job-search resources and learn how
+to avoid fake job offers.
+</p>
+
+<button onclick="alert('Add verified job websites and opportunities here.')">
+Explore Jobs
+</button>
+
+</div>
+
+
+<div class="card" id="courses">
+
+<div class="icon">📚</div>
+
+<h3>Free Courses</h3>
+
+<p>
+Discover free courses that can help you develop
+valuable skills.
+</p>
+
+<button onclick="alert('Add verified free learning platforms here.')">
+Learn for Free
+</button>
+
+</div>
+
+
+<div class="card" id="scholarships">
+
+<div class="icon">🎓</div>
+
+<h3>Scholarships</h3>
+
+<p>
+Find scholarship and education opportunities.
+Always verify application requirements.
+</p>
+
+<button onclick="alert('Add verified scholarship sources here.')">
+Find Scholarships
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🏛️</div>
+
+<h3>Government Services</h3>
+
+<p>
+Create a central place where users can find
+official government services.
+</p>
+
+<button onclick="alert('Add official government service links here.')">
+Government Services
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">📄</div>
+
+<h3>CV Builder</h3>
+
+<p>
+Create a simple professional CV directly
+from your browser.
+</p>
+
+<button onclick="document.getElementById('cvTool').scrollIntoView({behavior:'smooth'})">
+Build My CV
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">💰</div>
+
+<h3>Budget Planner</h3>
+
+<p>
+Calculate your income, expenses and
+remaining money.
+</p>
+
+<button onclick="document.getElementById('budgetTool').scrollIntoView({behavior:'smooth'})">
+Plan My Money
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🚀</div>
+
+<h3>Business Ideas</h3>
+
+<p>
+Discover simple business ideas that can
+be started with different budgets.
+</p>
+
+<button onclick="showBusinessIdeas()">
+See Ideas
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🛡️</div>
+
+<h3>Scam Checker</h3>
+
+<p>
+Check common warning signs before sending
+money or personal information.
+</p>
+
+<button onclick="document.getElementById('scamTool').scrollIntoView({behavior:'smooth'})">
+Check a Scam
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🆘</div>
+
+<h3>Emergency Contacts</h3>
+
+<p>
+A section for important emergency information.
+Verify numbers before publishing.
+</p>
+
+<button onclick="showEmergency()">
+View Information
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">📞</div>
+
+<h3>Useful Phone Numbers</h3>
+
+<p>
+Create a directory of important services
+and verified contacts.
+</p>
+
+<button onclick="alert('Add verified phone numbers here before publishing.')">
+View Directory
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🧰</div>
+
+<h3>Free Digital Tools</h3>
+
+<p>
+Give visitors useful calculators, generators
+and productivity tools.
+</p>
+
+<button onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">
+Open Tools
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- CV BUILDER -->
+
+<section class="tool" id="cvTool">
+
+<h2>📄 Free CV Builder</h2>
+
+<p>
+Enter your information and generate a simple CV.
+</p>
+
+<label>Full Name</label>
+
+<input
+id="cvName"
+placeholder="Your name"
+>
+
+
+<label>Email</label>
+
+<input
+id="cvEmail"
+placeholder="you@example.com"
+>
+
+
+<label>Phone</label>
+
+<input
+id="cvPhone"
+placeholder="+254..."
+>
+
+
+<label>Location</label>
+
+<input
+id="cvLocation"
+placeholder="Nairobi, Kenya"
+>
+
+
+<label>Professional Summary</label>
+
+<textarea
+id="cvSummary"
+placeholder="Write a short description about yourself..."
+></textarea>
+
+
+<label>Education</label>
+
+<textarea
+id="cvEducation"
+placeholder="Your education..."
+></textarea>
+
+
+<label>Skills</label>
+
+<textarea
+id="cvSkills"
+placeholder="Communication, Computer Skills, Customer Service..."
+></textarea>
+
+
+<label>Work Experience</label>
+
+<textarea
+id="cvExperience"
+placeholder="Your work experience..."
+></textarea>
+
+
+<button class="primary" onclick="generateCV()">
+Generate My CV
+</button>
+
+
+<div class="cv" id="cvResult">
+
+<h1 id="outName"></h1>
+
+<div class="cv-contact" id="outContact"></div>
+
+
+<div class="cv-section">
+
+<h3>PROFILE</h3>
+
+<p id="outSummary"></p>
+
+</div>
+
+
+<div class="cv-section">
+
+<h3>EDUCATION</h3>
+
+<p id="outEducation"></p>
+
+</div>
+
+
+<div class="cv-section">
+
+<h3>SKILLS</h3>
+
+<p id="outSkills"></p>
+
+</div>
+
+
+<div class="cv-section">
+
+<h3>WORK EXPERIENCE</h3>
+
+<p id="outExperience"></p>
+
+</div>
+
+<br>
+
+<button class="primary" onclick="window.print()">
+Print / Save as PDF
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- BUDGET -->
+
+<section class="tool" id="budgetTool">
+
+<h2>💰 Budget Planner</h2>
+
+<label>Monthly Income</label>
+
+<input
+type="number"
+id="income"
+placeholder="Example: 30000"
+>
+
+
+<label>Monthly Expenses</label>
+
+<input
+type="number"
+id="expenses"
+placeholder="Example: 22000"
+>
+
+
+<button class="primary" onclick="calculateBudget()">
+Calculate My Budget
+</button>
+
+
+<div class="budget-result" id="budgetResult"></div>
+
+</section>
+
+
+
+<!-- SCAM CHECKER -->
+
+<section class="tool" id="scamTool">
+
+<h2>🛡️ Scam Checker</h2>
+
+<p>
+Paste a job offer, message or opportunity description below.
+This tool checks for common warning signs. It does NOT guarantee
+that an offer is legitimate.
+</p>
+
+
+<textarea
+id="scamText"
+placeholder="Paste the message or job offer here..."
+></textarea>
+
+
+<button class="primary" onclick="checkScam()">
+Check for Warning Signs
+</button>
+
+
+<div class="scam-result" id="scamResult"></div>
+
+</section>
+
+
+
+<!-- BUSINESS IDEAS -->
+
+<section class="tool" id="businessIdeas">
+
+<h2>🚀 Business Ideas</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>💻 Website Design</h3>
+
+<p>
+Create simple websites for local businesses
+using free website tools.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>📱 Social Media Service</h3>
+
+<p>
+Help small businesses create social media
+posts and manage their online presence.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>🎨 Graphic Design</h3>
+
+<p>
+Create posters, flyers, menus and social
+media graphics.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>📚 Online Tutoring</h3>
+
+<p>
+Offer tutoring or revision support in subjects
+you are good at.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>🛒 Online Reselling</h3>
+
+<p>
+Find products people want and build a small
+online selling business.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>🎥 Content Creation</h3>
+
+<p>
+Create useful educational or entertaining
+content and build an audience.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- DIGITAL TOOLS -->
+
+<section class="tool" id="tools">
+
+<div class="section-title">
+
+<h2>🧰 Free Digital Tools</h2>
+
+<p>
+More useful tools can be added here as your website grows.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">🧮</div>
+
+<h3>Calculator</h3>
+
+<p>
+Use the budget calculator above to plan your money.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">📄</div>
+
+<h3>CV Generator</h3>
+
+<p>
+Create a basic CV using the free builder above.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🛡️</div>
+
+<h3>Scam Checker</h3>
+
+<p>
+Check messages for common scam warning signs.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">💡</div>
+
+<h3>Idea Generator</h3>
+
+<p>
+Generate business ideas based on skills and interests.
+</p>
+
+<button onclick="showBusinessIdeas()">
+View Ideas
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- VERIFIED RESOURCE AREA -->
+
+<section class="tool">
+
+<h2>🔗 Useful Resources</h2>
+
+<p style="margin-bottom:20px;color:#64748b;">
+When you publish this website, replace the example links
+below with official, verified websites.
+</p>
+
+
+<div class="resource">
+
+<div>
+
+<h3>💼 Job Resources</h3>
+
+<p>
+Add trusted job websites here.
+</p>
+
+</div>
+
+<a href="#" onclick="alert('Add a verified job website link here.')">
+Open
+</a>
+
+</div>
+
+
+<div class="resource">
+
+<div>
+
+<h3>📚 Free Learning</h3>
+
+<p>
+Add trusted free learning platforms here.
+</p>
+
+</div>
+
+<a href="#" onclick="alert('Add a verified learning platform link here.')">
+Open
+</a>
+
+</div>
+
+
+<div class="resource">
+
+<div>
+
+<h3>🎓 Scholarships</h3>
+
+<p>
+Add verified scholarship sources here.
+</p>
+
+</div>
+
+<a href="#" onclick="alert('Add a verified scholarship website here.')">
+Open
+</a>
+
+</div>
+
+
+<div class="resource">
+
+<div>
+
+<h3>🏛️ Government Services</h3>
+
+<p>
+Add official government websites here.
+</p>
+
+</div>
+
+<a href="#" onclick="alert('Add an official government service link here.')">
+Open
+</a>
+
+</div>
+
+</section>
+
+
+</div>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>
+<strong>HelpHub Kenya</strong> 🇰🇪
+</h3>
+
+<p style="margin-top:10px;">
+Helping people find useful opportunities, tools and information.
+</p>
+
+<p style="margin-top:15px;font-size:13px;">
+Always verify important information with official sources.
+</p>
+
+</footer>
+
+
+
+<script>
+
+
+/* SEARCH */
+
+function searchSite() {
+
+let query =
+document.getElementById("searchBox").value.toLowerCase();
+
+if(query.includes("job")) {
+
+document.getElementById("jobs")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+else if(query.includes("course")) {
+
+document.getElementById("courses")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+else if(query.includes("scholar")) {
+
+document.getElementById("scholarships")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+else if(query.includes("cv")) {
+
+document.getElementById("cvTool")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+else if(query.includes("money") ||
+query.includes("budget")) {
+
+document.getElementById("budgetTool")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+else if(query.includes("scam")) {
+
+document.getElementById("scamTool")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+else {
+
+alert(
+"No exact section found. Try: jobs, courses, scholarships, CV, money or scams."
+);
+
+}
+
+}
+
+
+/* CV BUILDER */
+
+function generateCV() {
+
+let name =
+document.getElementById("cvName").value;
+
+let email =
+document.getElementById("cvEmail").value;
+
+let phone =
+document.getElementById("cvPhone").value;
+
+let location =
+document.getElementById("cvLocation").value;
+
+let summary =
+document.getElementById("cvSummary").value;
+
+let education =
+document.getElementById("cvEducation").value;
+
+let skills =
+document.getElementById("cvSkills").value;
+
+let experience =
+document.getElementById("cvExperience").value;
+
+
+document.getElementById("outName")
+.textContent =
+name || "Your Name";
+
+
+document.getElementById("outContact")
+.textContent =
+`${email || "Email"} | ${phone || "Phone"} | ${location || "Location"}`;
+
+
+document.getElementById("outSummary")
+.textContent =
+summary || "Professional summary";
+
+
+document.getElementById("outEducation")
+.textContent =
+education || "Education";
+
+
+document.getElementById("outSkills")
+.textContent =
+skills || "Skills";
+
+
+document.getElementById("outExperience")
+.textContent =
+experience || "Work experience";
+
+
+document.getElementById("cvResult")
+.style.display = "block";
+
+
+document.getElementById("cvResult")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* BUDGET */
+
+function calculateBudget() {
+
+let income =
+Number(document.getElementById("income").value);
+
+let expenses =
+Number(document.getElementById("expenses").value);
+
+let result =
+document.getElementById("budgetResult");
+
+
+result.style.display = "block";
+
+
+if(!income || income <= 0) {
+
+result.textContent =
+"Please enter your monthly income.";
+
+return;
+
+}
+
+
+let remaining =
+income - expenses;
+
+
+if(remaining > 0) {
+
+result.textContent =
+`You have KSh ${remaining.toLocaleString()}
+remaining after your expenses. 👍`;
+
+}
+
+else if(remaining === 0) {
+
+result.textContent =
+"Your income and expenses are equal.";
+
+}
+
+else {
+
+result.textContent =
+`You are spending KSh ${Math.abs(remaining).toLocaleString()}
+more than your income. Consider reviewing your expenses.`;
+
+}
+
+}
+
+
+/* SCAM CHECKER */
+
+function checkScam() {
+
+let text =
+document.getElementById("scamText")
+.value
+.toLowerCase();
+
+
+let warnings = [];
+
+
+if(text.includes("pay first") ||
+text.includes("registration fee") ||
+text.includes("send money")) {
+
+warnings.push(
+"⚠️ The message asks for money before providing the opportunity."
+);
+
+}
+
+
+if(text.includes("guaranteed") ||
+text.includes("guarantee") ||
+text.includes("easy money")) {
+
+warnings.push(
+"⚠️ Be careful of guaranteed or unrealistic income claims."
+);
+
+}
+
+
+if(text.includes("otp") ||
+text.includes("password") ||
+text.includes("pin")) {
+
+warnings.push(
+"⚠️ Never share passwords, PINs or one-time security codes."
+);
+
+}
+
+
+if(text.includes("urgent") ||
+text.includes("immediately") ||
+text.includes("today only")) {
+
+warnings.push(
+"⚠️ Pressure and urgency can be warning signs."
+);
+
+}
+
+
+let result =
+document.getElementById("scamResult");
+
+result.style.display = "block";
+
+
+if(warnings.length === 0) {
+
+result.className =
+"scam-result safe";
+
+result.innerHTML =
+"✅ No obvious warning signs were detected. However, this does NOT prove that the offer is legitimate. Verify the company independently.";
+
+}
+
+else {
+
+result.className =
+"scam-result danger";
+
+result.innerHTML =
+"<strong>Potential warning signs:</strong><br><br>"
++
+warnings.join("<br><br>");
+
+}
+
+}
+
+
+/* BUSINESS IDEAS */
+
+function showBusinessIdeas() {
+
+document.getElementById("businessIdeas")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* EMERGENCY */
+
+function showEmergency() {
+
+alert(
+"Important: Before publishing this section, add emergency numbers verified from official Kenyan sources. Do not rely on unverified numbers."
+);
+
+}
+
+</script>
+
+</body>
+</html>
