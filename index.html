@@ -1072,91 +1072,95 @@ Print / Save as PDF
 
 
 
-<!-- BUDGET PLANNER -->
+<!-- BUDGET PLANNER START -->
+
 <section id="budget-planner">
 
-    <h2>💰 Budget Planner</h2>
-    <p>Plan your monthly income and expenses.</p>
+<h2>💰 Smart Budget Planner</h2>
 
-    <div class="budget-box">
+<p>Enter your income and expenses to see where your money goes.</p>
 
-        <h3>💵 Income</h3>
+<div class="budget-box">
 
-        <label>Monthly Income (KSh)</label>
-        <input type="number" id="income" placeholder="Enter your income">
+<h3>💵 Income</h3>
 
-        <label>Other Income (KSh)</label>
-        <input type="number" id="otherIncome" placeholder="Enter other income">
+<label>Monthly Income</label>
+<input id="bp-income" type="number" placeholder="e.g. 30000">
+
+<label>Other Income</label>
+<input id="bp-other-income" type="number" placeholder="e.g. 5000">
 
 
-        <h3>📋 Expenses</h3>
+<h3>📋 Expenses</h3>
 
-        <label>🏠 Rent / Housing</label>
-        <input type="number" id="rent" placeholder="KSh">
+<label>🏠 Rent / Housing</label>
+<input id="bp-rent" type="number" placeholder="e.g. 10000">
 
-        <label>🍲 Food</label>
-        <input type="number" id="food" placeholder="KSh">
+<label>🍲 Food</label>
+<input id="bp-food" type="number" placeholder="e.g. 5000">
 
-        <label>🚍 Transport</label>
-        <input type="number" id="transport" placeholder="KSh">
+<label>🚍 Transport</label>
+<input id="bp-transport" type="number" placeholder="e.g. 3000">
 
-        <label>💡 Electricity & Water</label>
-        <input type="number" id="utilities" placeholder="KSh">
+<label>💡 Electricity & Water</label>
+<input id="bp-utilities" type="number" placeholder="e.g. 2000">
 
-        <label>📱 Phone / Internet</label>
-        <input type="number" id="phone" placeholder="KSh">
+<label>📱 Phone / Internet</label>
+<input id="bp-phone" type="number" placeholder="e.g. 1000">
 
-        <label>🎓 Education</label>
-        <input type="number" id="education" placeholder="KSh">
+<label>🎓 Education</label>
+<input id="bp-education" type="number" placeholder="e.g. 1000">
 
-        <label>🏥 Health</label>
-        <input type="number" id="health" placeholder="KSh">
+<label>🏥 Health</label>
+<input id="bp-health" type="number" placeholder="e.g. 1000">
 
-        <label>🛍️ Shopping</label>
-        <input type="number" id="shopping" placeholder="KSh">
+<label>🛍️ Shopping</label>
+<input id="bp-shopping" type="number" placeholder="e.g. 1000">
 
-        <label>💳 Loans / Debt</label>
-        <input type="number" id="debt" placeholder="KSh">
+<label>💳 Loans / Debt</label>
+<input id="bp-debt" type="number" placeholder="e.g. 2000">
 
-        <label>🎮 Entertainment</label>
-        <input type="number" id="entertainment" placeholder="KSh">
+<label>🎮 Entertainment</label>
+<input id="bp-entertainment" type="number" placeholder="e.g. 1000">
 
-        <label>📦 Other Expenses</label>
-        <input type="number" id="otherExpenses" placeholder="KSh">
+<label>📦 Other Expenses</label>
+<input id="bp-other-expenses" type="number" placeholder="e.g. 500">
 
-        <button type="button" onclick="calculateBudget()">
-    📊 Calculate My Budget
+
+<button type="button" id="calculate-budget-button">
+📊 Calculate My Budget
 </button>
-    
 
-    </div>
+</div>
 
-    <div id="budgetResults">
-        <h3>📊 Your Budget Results</h3>
 
-        <p>
-            💰 Total Income:
-            <strong id="totalIncome">KSh 0</strong>
-        </p>
+<div id="bp-results">
 
-        <p>
-            📉 Total Expenses:
-            <strong id="totalExpenses">KSh 0</strong>
-        </p>
+<h3>📊 Budget Results</h3>
 
-        <p>
-            💵 Money Remaining:
-            <strong id="remainingMoney">KSh 0</strong>
-        </p>
+<div class="bp-result">
+Total Income:
+<strong id="bp-total-income">KSh 0</strong>
+</div>
 
-        <p>
-            🐷 Savings Rate:
-            <strong id="savingsRate">0%</strong>
-        </p>
+<div class="bp-result">
+Total Expenses:
+<strong id="bp-total-expenses">KSh 0</strong>
+</div>
 
-        <div id="budgetMessage"></div>
+<div class="bp-result">
+Money Remaining:
+<strong id="bp-remaining">KSh 0</strong>
+</div>
 
-    </div>
+<div class="bp-result">
+Savings Rate:
+<strong id="bp-savings">0%</strong>
+</div>
+
+<div id="bp-message"></div>
+
+</div>
 
 </section>
 
@@ -1164,18 +1168,20 @@ Print / Save as PDF
 <style>
 
 #budget-planner {
-    max-width: 800px;
+    max-width: 850px;
     margin: 40px auto;
-    padding: 20px;
+    padding: 25px;
+    box-sizing: border-box;
 }
 
 #budget-planner h2 {
     text-align: center;
-    font-size: 30px;
+    font-size: 32px;
 }
 
 #budget-planner > p {
     text-align: center;
+    margin-bottom: 25px;
 }
 
 .budget-box {
@@ -1205,10 +1211,10 @@ Print / Save as PDF
     font-size: 16px;
 }
 
-.budget-box button {
+#calculate-budget-button {
     width: 100%;
-    margin-top: 25px;
     padding: 15px;
+    margin-top: 25px;
     border: none;
     border-radius: 8px;
     background: #2563eb;
@@ -1218,21 +1224,35 @@ Print / Save as PDF
     cursor: pointer;
 }
 
-.budget-box button:hover {
+#calculate-budget-button:hover {
     opacity: 0.9;
 }
 
-#budgetResults {
-    background: #f8fafc;
-    margin-top: 20px;
+#bp-results {
+    display: none;
+    margin-top: 25px;
+    background: #f5f7fa;
     padding: 25px;
     border-radius: 15px;
 }
 
-#budgetMessage {
+.bp-result {
+    background: white;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.bp-result strong {
+    font-size: 18px;
+}
+
+#bp-message {
     margin-top: 20px;
     padding: 15px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: bold;
 }
 
@@ -1241,67 +1261,136 @@ Print / Save as PDF
 
 <script>
 
-function calculateBudget() {
+document.getElementById("calculate-budget-button").addEventListener("click", function () {
 
-    let income = Number(document.getElementById("income").value) || 0;
-    let otherIncome = Number(document.getElementById("otherIncome").value) || 0;
+    let income =
+        Number(document.getElementById("bp-income").value) || 0;
 
-    let rent = Number(document.getElementById("rent").value) || 0;
-    let food = Number(document.getElementById("food").value) || 0;
-    let transport = Number(document.getElementById("transport").value) || 0;
+    let otherIncome =
+        Number(document.getElementById("bp-other-income").value) || 0;
 
-    let totalIncome = income + otherIncome;
+    let rent =
+        Number(document.getElementById("bp-rent").value) || 0;
 
-    let totalExpenses = rent + food + transport;
+    let food =
+        Number(document.getElementById("bp-food").value) || 0;
 
-    let remaining = totalIncome - totalExpenses;
+    let transport =
+        Number(document.getElementById("bp-transport").value) || 0;
 
-    document.getElementById("totalIncome").textContent =
+    let utilities =
+        Number(document.getElementById("bp-utilities").value) || 0;
+
+    let phone =
+        Number(document.getElementById("bp-phone").value) || 0;
+
+    let education =
+        Number(document.getElementById("bp-education").value) || 0;
+
+    let health =
+        Number(document.getElementById("bp-health").value) || 0;
+
+    let shopping =
+        Number(document.getElementById("bp-shopping").value) || 0;
+
+    let debt =
+        Number(document.getElementById("bp-debt").value) || 0;
+
+    let entertainment =
+        Number(document.getElementById("bp-entertainment").value) || 0;
+
+    let otherExpenses =
+        Number(document.getElementById("bp-other-expenses").value) || 0;
+
+
+    let totalIncome =
+        income + otherIncome;
+
+    let totalExpenses =
+        rent +
+        food +
+        transport +
+        utilities +
+        phone +
+        education +
+        health +
+        shopping +
+        debt +
+        entertainment +
+        otherExpenses;
+
+    let remaining =
+        totalIncome - totalExpenses;
+
+
+    let savingsRate = 0;
+
+    if (totalIncome > 0 && remaining > 0) {
+        savingsRate =
+            (remaining / totalIncome) * 100;
+    }
+
+
+    document.getElementById("bp-total-income").textContent =
         "KSh " + totalIncome.toLocaleString();
 
-    document.getElementById("totalExpenses").textContent =
+    document.getElementById("bp-total-expenses").textContent =
         "KSh " + totalExpenses.toLocaleString();
 
-    document.getElementById("remainingMoney").textContent =
+    document.getElementById("bp-remaining").textContent =
         "KSh " + remaining.toLocaleString();
 
-    document.getElementById("budgetResults").style.display = "block";
-
-}
-
+    document.getElementById("bp-savings").textContent =
+        savingsRate.toFixed(1) + "%";
 
 
-<script>
+    let message =
+        document.getElementById("bp-message");
 
-function calculateBudget() {
 
-    let income = Number(document.getElementById("income").value) || 0;
-    let otherIncome = Number(document.getElementById("otherIncome").value) || 0;
+    if (totalIncome === 0) {
 
-    let rent = Number(document.getElementById("rent").value) || 0;
-    let food = Number(document.getElementById("food").value) || 0;
-    let transport = Number(document.getElementById("transport").value) || 0;
+        message.textContent =
+            "⚠️ Please enter your income.";
 
-    let totalIncome = income + otherIncome;
+    }
 
-    let totalExpenses = rent + food + transport;
+    else if (remaining < 0) {
 
-    let remaining = totalIncome - totalExpenses;
+        message.textContent =
+            "🚨 You are spending more than you earn.";
 
-    document.getElementById("totalIncome").textContent =
-        "KSh " + totalIncome.toLocaleString();
+    }
 
-    document.getElementById("totalExpenses").textContent =
-        "KSh " + totalExpenses.toLocaleString();
+    else if (remaining === 0) {
 
-    document.getElementById("remainingMoney").textContent =
-        "KSh " + remaining.toLocaleString();
+        message.textContent =
+            "⚠️ Your income and expenses are exactly equal.";
 
-    document.getElementById("budgetResults").style.display = "block";
+    }
 
-}
+    else if (savingsRate < 10) {
+
+        message.textContent =
+            "💡 You have money left, but try to increase your savings.";
+
+    }
+
+    else {
+
+        message.textContent =
+            "🎉 Great job! You have money available for savings.";
+
+    }
+
+
+    document.getElementById("bp-results").style.display = "block";
+
+});
 
 </script>
+
+<!-- BUDGET PLANNER END -->
 
 
 
