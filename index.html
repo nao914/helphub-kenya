@@ -1072,38 +1072,534 @@ Print / Save as PDF
 
 
 
-<!-- BUDGET -->
+<!-- BUDGET PLANNER -->
+<section id="budget-planner" class="budget-section">
+    <div class="budget-container">
 
-<section class="tool" id="budgetTool">
+        <div class="budget-header">
+            <h2>💰 Smart Budget Planner</h2>
+            <p>Plan your money, control your spending and reach your savings goals.</p>
+        </div>
 
-<h2>💰 Budget Planner</h2>
+        <!-- INCOME -->
+        <div class="budget-card">
+            <h3>💵 Monthly Income</h3>
 
-<label>Monthly Income</label>
+            <label>Salary / Main Income (KSh)</label>
+            <input type="number" id="income" placeholder="e.g. 30000">
 
-<input
-type="number"
-id="income"
-placeholder="Example: 30000"
->
+            <label>Other Income (KSh)</label>
+            <input type="number" id="otherIncome" placeholder="e.g. 5000">
+        </div>
 
+        <!-- EXPENSES -->
+        <div class="budget-card">
+            <h3>📋 Monthly Expenses</h3>
 
-<label>Monthly Expenses</label>
+            <div class="expense-grid">
 
-<input
-type="number"
-id="expenses"
-placeholder="Example: 22000"
->
+                <div>
+                    <label>🏠 Rent / Housing</label>
+                    <input type="number" id="rent" placeholder="KSh">
+                </div>
 
+                <div>
+                    <label>🍲 Food</label>
+                    <input type="number" id="food" placeholder="KSh">
+                </div>
 
-<button class="primary" onclick="calculateBudget()">
-Calculate My Budget
-</button>
+                <div>
+                    <label>🚍 Transport</label>
+                    <input type="number" id="transport" placeholder="KSh">
+                </div>
 
+                <div>
+                    <label>💡 Electricity & Water</label>
+                    <input type="number" id="utilities" placeholder="KSh">
+                </div>
 
-<div class="budget-result" id="budgetResult"></div>
+                <div>
+                    <label>📱 Phone / Internet</label>
+                    <input type="number" id="phone" placeholder="KSh">
+                </div>
 
+                <div>
+                    <label>🎓 Education</label>
+                    <input type="number" id="education" placeholder="KSh">
+                </div>
+
+                <div>
+                    <label>🏥 Health</label>
+                    <input type="number" id="health" placeholder="KSh">
+                </div>
+
+                <div>
+                    <label>🛍️ Shopping</label>
+                    <input type="number" id="shopping" placeholder="KSh">
+                </div>
+
+                <div>
+                    <label>💳 Loans / Debt</label>
+                    <input type="number" id="debt" placeholder="KSh">
+                </div>
+
+                <div>
+                    <label>🎮 Entertainment</label>
+                    <input type="number" id="entertainment" placeholder="KSh">
+                </div>
+
+                <div>
+                    <label>📦 Other Expenses</label>
+                    <input type="number" id="otherExpenses" placeholder="KSh">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SAVINGS -->
+        <div class="budget-card">
+            <h3>🐷 Savings Goal</h3>
+
+            <label>How much would you like to save each month?</label>
+            <input type="number" id="savingsGoal" placeholder="e.g. 5000">
+        </div>
+
+        <!-- BUTTON -->
+        <button onclick="calculateBudget()" class="budget-button">
+            📊 Calculate My Budget
+        </button>
+
+        <!-- RESULTS -->
+        <div id="budgetResults" class="budget-results">
+
+            <div class="result-box">
+                <span>💰 Total Income</span>
+                <strong id="totalIncome">KSh 0</strong>
+            </div>
+
+            <div class="result-box">
+                <span>📉 Total Expenses</span>
+                <strong id="totalExpenses">KSh 0</strong>
+            </div>
+
+            <div class="result-box">
+                <span>💵 Money Remaining</span>
+                <strong id="remainingMoney">KSh 0</strong>
+            </div>
+
+            <div class="result-box">
+                <span>🐷 Savings Rate</span>
+                <strong id="savingsRate">0%</strong>
+            </div>
+
+            <div id="budgetMessage" class="budget-message"></div>
+
+            <!-- EXPENSE BREAKDOWN -->
+            <div class="breakdown">
+                <h3>📊 Your Expense Breakdown</h3>
+
+                <div class="progress-item">
+                    <span>🏠 Housing</span>
+                    <div class="progress-bar">
+                        <div id="rentBar"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <span>🍲 Food</span>
+                    <div class="progress-bar">
+                        <div id="foodBar"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <span>🚍 Transport</span>
+                    <div class="progress-bar">
+                        <div id="transportBar"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <span>💳 Debt</span>
+                    <div class="progress-bar">
+                        <div id="debtBar"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <span>🛍️ Shopping</span>
+                    <div class="progress-bar">
+                        <div id="shoppingBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADVICE -->
+            <div id="budgetAdvice" class="budget-advice"></div>
+
+        </div>
+    </div>
 </section>
+
+
+<style>
+
+/* BUDGET PLANNER */
+.budget-section {
+    padding: 50px 20px;
+}
+
+.budget-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.budget-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.budget-header h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.budget-header p {
+    color: #666;
+}
+
+.budget-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.budget-card h3 {
+    margin-bottom: 20px;
+}
+
+.budget-card label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+.budget-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.expense-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.budget-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.budget-button:hover {
+    opacity: 0.9;
+}
+
+.budget-results {
+    margin-top: 25px;
+}
+
+.result-box {
+    background: white;
+    padding: 20px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-box strong {
+    font-size: 20px;
+}
+
+.budget-message {
+    margin-top: 15px;
+    padding: 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.breakdown {
+    background: white;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.progress-item {
+    margin: 18px 0;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.progress-bar div {
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s;
+}
+
+#rentBar {
+    background: #2563eb;
+}
+
+#foodBar {
+    background: #16a34a;
+}
+
+#transportBar {
+    background: #f59e0b;
+}
+
+#debtBar {
+    background: #dc2626;
+}
+
+#shoppingBar {
+    background: #9333ea;
+}
+
+.budget-advice {
+    background: #f8fafc;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.budget-advice h3 {
+    margin-top: 0;
+}
+
+.budget-advice p {
+    line-height: 1.6;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .expense-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-box {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .budget-header h2 {
+        font-size: 25px;
+    }
+}
+
+</style>
+
+
+<script>
+
+function getValue(id) {
+    return Number(document.getElementById(id).value) || 0;
+}
+
+function formatMoney(amount) {
+    return "KSh " + amount.toLocaleString();
+}
+
+function calculateBudget() {
+
+    /* INCOME */
+    let income = getValue("income");
+    let otherIncome = getValue("otherIncome");
+
+    let totalIncome = income + otherIncome;
+
+    /* EXPENSES */
+    let rent = getValue("rent");
+    let food = getValue("food");
+    let transport = getValue("transport");
+    let utilities = getValue("utilities");
+    let phone = getValue("phone");
+    let education = getValue("education");
+    let health = getValue("health");
+    let shopping = getValue("shopping");
+    let debt = getValue("debt");
+    let entertainment = getValue("entertainment");
+    let otherExpenses = getValue("otherExpenses");
+
+    let totalExpenses =
+        rent +
+        food +
+        transport +
+        utilities +
+        phone +
+        education +
+        health +
+        shopping +
+        debt +
+        entertainment +
+        otherExpenses;
+
+    let remaining = totalIncome - totalExpenses;
+
+    /* SAVINGS RATE */
+    let savingsRate = 0;
+
+    if (totalIncome > 0 && remaining > 0) {
+        savingsRate = (remaining / totalIncome) * 100;
+    }
+
+    /* DISPLAY RESULTS */
+    document.getElementById("totalIncome").textContent =
+        formatMoney(totalIncome);
+
+    document.getElementById("totalExpenses").textContent =
+        formatMoney(totalExpenses);
+
+    document.getElementById("remainingMoney").textContent =
+        formatMoney(remaining);
+
+    document.getElementById("savingsRate").textContent =
+        savingsRate.toFixed(1) + "%";
+
+    /* MESSAGE */
+    let message = document.getElementById("budgetMessage");
+
+    if (totalIncome === 0) {
+
+        message.textContent =
+            "⚠️ Please enter your income to calculate your budget.";
+
+    } else if (remaining < 0) {
+
+        message.textContent =
+            "🚨 Warning: You are spending more than you earn.";
+
+    } else if (remaining === 0) {
+
+        message.textContent =
+            "⚠️ Your budget is exactly balanced. Try to create some savings.";
+
+    } else if (savingsRate < 10) {
+
+        message.textContent =
+            "💡 You have money left, but try to increase your savings.";
+
+    } else if (savingsRate < 20) {
+
+        message.textContent =
+            "👍 Good job! You are saving some of your income.";
+
+    } else {
+
+        message.textContent =
+            "🎉 Excellent! You are keeping a strong amount for savings.";
+
+    }
+
+    /* PROGRESS BARS */
+    let expensePercent = totalExpenses > 0 ? totalExpenses : 1;
+
+    document.getElementById("rentBar").style.width =
+        ((rent / expensePercent) * 100) + "%";
+
+    document.getElementById("foodBar").style.width =
+        ((food / expensePercent) * 100) + "%";
+
+    document.getElementById("transportBar").style.width =
+        ((transport / expensePercent) * 100) + "%";
+
+    document.getElementById("debtBar").style.width =
+        ((debt / expensePercent) * 100) + "%";
+
+    document.getElementById("shoppingBar").style.width =
+        ((shopping / expensePercent) * 100) + "%";
+
+    /* ADVICE */
+    let advice = "";
+
+    if (totalIncome === 0) {
+
+        advice = "<p>Enter your income and expenses to receive personalized budgeting advice.</p>";
+
+    } else {
+
+        advice += "<h3>💡 Budget Advice</h3>";
+
+        if (rent > totalIncome * 0.35) {
+            advice += "<p>🏠 Your housing costs are quite high. If possible, consider reducing housing costs.</p>";
+        }
+
+        if (food > totalIncome * 0.20) {
+            advice += "<p>🍲 Your food spending is relatively high. Planning meals and comparing prices may help.</p>";
+        }
+
+        if (transport > totalIncome * 0.15) {
+            advice += "<p>🚍 Transport is taking a significant part of your income. Look for cheaper transport options where practical.</p>";
+        }
+
+        if (shopping > totalIncome * 0.10) {
+            advice += "<p>🛍️ Consider reducing unnecessary shopping and waiting before making non-essential purchases.</p>";
+        }
+
+        if (debt > totalIncome * 0.20) {
+            advice += "<p>💳 Debt payments are high. Consider prioritizing high-interest debt and avoiding unnecessary new debt.</p>";
+        }
+
+        if (remaining > 0) {
+            advice += "<p>🐷 Consider putting part of your remaining money into savings before spending it.</p>";
+        }
+
+        if (remaining < 0) {
+            advice += "<p>⚠️ Your expenses are higher than your income. Look for expenses you can reduce or additional legitimate income sources.</p>";
+        }
+
+        if (remaining === 0) {
+            advice += "<p>📊 Try to create some room in your budget so unexpected expenses do not cause financial stress.</p>";
+        }
+
+        if (savingsRate >= 20) {
+            advice += "<p>🎉 Great work! Your current budget leaves a healthy amount available for saving.</p>";
+        }
+    }
+
+    document.getElementById("budgetAdvice").innerHTML = advice;
+
+    /* SHOW RESULTS */
+    document.getElementById("budgetResults").style.display = "block";
+}
+
+</script>
 
 
 
