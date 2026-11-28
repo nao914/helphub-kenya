@@ -538,6 +538,124 @@ footer {
     background: linear-gradient(120deg, #123c69, #312e81);
 }
 
+/* HELPHUB KENYA COMMUNITY DESIGN */
+
+.community-section {
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #e0f2fe, #f3e8ff);
+    color: #1e293b;
+}
+
+.community-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.community-container > h2 {
+    text-align: center;
+    color: #2563eb;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.community-container > p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.community-card {
+    background: white;
+    padding: 25px;
+    margin: 22px 0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.community-card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.community-card input,
+.community-card textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.community-card textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.community-card button {
+    background: linear-gradient(135deg, #2563eb, #9333ea);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.community-card button:hover {
+    opacity: 0.85;
+}
+
+.rating-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.rating-stars input {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 38px;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label,
+.rating-stars input:checked ~ label {
+    color: #f59e0b;
+}
+
+#averageRating {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#commentsList > div,
+#adminComments > div {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    margin: 10px 0;
+}
+
+@media(max-width:600px) {
+    .community-section {
+        padding: 35px 12px;
+    }
+
+    .community-container > h2 {
+        font-size: 24px;
+    }
+
+    .community-card {
+        padding: 18px;
+    }
+}
+
 </style>
 
    
@@ -2115,6 +2233,116 @@ alert(
 }
 
 </script>
+ 
+</script>
+
+<!-- HELPHUB KENYA COMMUNITY -->
+<section id="community" class="community-section">
+
+  <div class="community-container">
+
+    <h2>💬 HelpHub Kenya Community</h2>
+
+    <p>Share your experience, ask questions and help us improve!</p>
+
+    <div class="community-card">
+
+      <h3>⭐ Rate Our Website</h3>
+
+      <p>How would you rate HelpHub Kenya?</p>
+
+      <div class="rating-stars">
+        <input type="radio" name="rating" id="star5" value="5">
+        <label for="star5">★</label>
+
+        <input type="radio" name="rating" id="star4" value="4">
+        <label for="star4">★</label>
+
+        <input type="radio" name="rating" id="star3" value="3">
+        <label for="star3">★</label>
+
+        <input type="radio" name="rating" id="star2" value="2">
+        <label for="star2">★</label>
+
+        <input type="radio" name="rating" id="star1" value="1">
+        <label for="star1">★</label>
+      </div>
+
+      <div id="averageRating">Average rating: Loading...</div>
+
+    </div>
+
+    <div class="community-card">
+
+      <h3>💬 Leave a Comment</h3>
+
+      <form id="commentForm">
+
+        <input
+          type="text"
+          id="visitorName"
+          placeholder="Your name"
+          maxlength="50"
+          required
+        >
+
+        <textarea
+          id="visitorMessage"
+          placeholder="Write your comment or suggestion..."
+          maxlength="1000"
+          required
+        ></textarea>
+
+        <button type="submit">Post Comment 🚀</button>
+
+      </form>
+
+      <p id="commentStatus"></p>
+
+    </div>
+
+    <div class="community-card">
+
+      <h3>👥 What Visitors Are Saying</h3>
+
+      <div id="commentsList">
+        Loading comments...
+      </div>
+
+    </div>
+
+    <div class="community-card admin-card">
+
+      <h3>🔐 HelpHub Admin</h3>
+
+      <p>Administrator access only.</p>
+
+      <input type="email" id="adminEmail"
+        placeholder="Admin email">
+
+      <input type="password" id="adminPassword"
+        placeholder="Admin password">
+
+      <button id="adminLogin">Admin Login</button>
+
+      <p id="adminStatus"></p>
+
+      <div id="adminPanel" style="display:none;">
+
+        <h3>📋 Manage Visitor Comments</h3>
+
+        <button id="adminLogout">Logout</button>
+
+        <div id="adminComments"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
 </body>
 </html>
+   
