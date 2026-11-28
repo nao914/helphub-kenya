@@ -1249,40 +1249,12 @@ function calculateBudget() {
     let rent = Number(document.getElementById("rent").value) || 0;
     let food = Number(document.getElementById("food").value) || 0;
     let transport = Number(document.getElementById("transport").value) || 0;
-    let utilities = Number(document.getElementById("utilities").value) || 0;
-    let phone = Number(document.getElementById("phone").value) || 0;
-    let education = Number(document.getElementById("education").value) || 0;
-    let health = Number(document.getElementById("health").value) || 0;
-    let shopping = Number(document.getElementById("shopping").value) || 0;
-    let debt = Number(document.getElementById("debt").value) || 0;
-    let entertainment = Number(document.getElementById("entertainment").value) || 0;
-    let otherExpenses = Number(document.getElementById("otherExpenses").value) || 0;
 
-    let totalIncome =
-        income + otherIncome;
+    let totalIncome = income + otherIncome;
 
-    let totalExpenses =
-        rent +
-        food +
-        transport +
-        utilities +
-        phone +
-        education +
-        health +
-        shopping +
-        debt +
-        entertainment +
-        otherExpenses;
+    let totalExpenses = rent + food + transport;
 
-    let remaining =
-        totalIncome - totalExpenses;
-
-    let savingsRate = 0;
-
-    if (totalIncome > 0 && remaining > 0) {
-        savingsRate =
-            (remaining / totalIncome) * 100;
-    }
+    let remaining = totalIncome - totalExpenses;
 
     document.getElementById("totalIncome").textContent =
         "KSh " + totalIncome.toLocaleString();
@@ -1293,49 +1265,37 @@ function calculateBudget() {
     document.getElementById("remainingMoney").textContent =
         "KSh " + remaining.toLocaleString();
 
-    document.getElementById("savingsRate").textContent =
-        savingsRate.toFixed(1) + "%";
+    document.getElementById("budgetResults").style.display = "block";
+
+}
 
 
-    let message =
-        document.getElementById("budgetMessage");
 
+<script>
 
-    if (totalIncome === 0) {
+function calculateBudget() {
 
-        message.textContent =
-            "⚠️ Please enter your income.";
+    let income = Number(document.getElementById("income").value) || 0;
+    let otherIncome = Number(document.getElementById("otherIncome").value) || 0;
 
-    }
+    let rent = Number(document.getElementById("rent").value) || 0;
+    let food = Number(document.getElementById("food").value) || 0;
+    let transport = Number(document.getElementById("transport").value) || 0;
 
-    else if (remaining < 0) {
+    let totalIncome = income + otherIncome;
 
-        message.textContent =
-            "🚨 Warning: Your expenses are higher than your income.";
+    let totalExpenses = rent + food + transport;
 
-    }
+    let remaining = totalIncome - totalExpenses;
 
-    else if (remaining === 0) {
+    document.getElementById("totalIncome").textContent =
+        "KSh " + totalIncome.toLocaleString();
 
-        message.textContent =
-            "⚠️ You have used all your income. Try to reduce some expenses.";
+    document.getElementById("totalExpenses").textContent =
+        "KSh " + totalExpenses.toLocaleString();
 
-    }
-
-    else if (savingsRate < 10) {
-
-        message.textContent =
-            "💡 You have some money left. Try to save more.";
-
-    }
-
-    else {
-
-        message.textContent =
-            "🎉 Great job! You have money available for savings.";
-
-    }
-
+    document.getElementById("remainingMoney").textContent =
+        "KSh " + remaining.toLocaleString();
 
     document.getElementById("budgetResults").style.display = "block";
 
